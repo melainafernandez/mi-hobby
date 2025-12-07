@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi hobby: Fotografía creativa</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <canvas id="headerCanvas"></canvas>
+        <h1>✨ Mi mundo en imágenes ✨</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#porque">Por qué me gusta</a>
+            <a href="#galeria">Galería</a>
+            <a href="#enlaces">Recursos</a>
+        </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+        <!-- INICIO -->
+        <section id="inicio" class="float-section">
+            <h2>Explorando la Fotografía</h2>
+            <p>La fotografía es magia: capturar momentos, jugar con luces, sombras y colores para transmitir emociones. Cada click cuenta una historia única que vive para siempre.</p>
+        </section>
+
+        <!-- POR QUÉ ME GUSTA -->
+        <section id="porque" class="float-section">
+            <h2>Por qué me apasiona</h2>
+            <ul>
+                <li>Expresar mi creatividad sin límites.</li>
+                <li>Capturar recuerdos eternos y emociones reales.</li>
+                <li>Experimentar con técnicas y perspectivas únicas.</li>
+                <li>Conectar con personas, lugares y momentos.</li>
+            </ul>
+        </section>
+
+        <!-- GALERÍA INTERACTIVA -->
+        <section id="galeria" class="float-section">
+            <h2>Galería interactiva</h2>
+            <div class="gallery-container">
+                <div class="card"><img src="imagen1.jpg" alt="Atardecer mágico"><div class="caption">Atardecer mágico</div></div>
+                <div class="card"><img src="imagen2.webp" alt="Retrato expresivo"><div class="caption">Retrato expresivo</div></div>
+                <div class="card"><img src="imagen3.jpg" alt="Naturaleza viva"><div class="caption">Naturaleza viva</div></div>
+                <div class="card"><img src="imagen4.jpg" alt="Creatividad sin límites"><div class="caption">Creatividad sin límites</div></div>
+            </div>
+        </section>
+
+        <!-- ENLACES -->
+        <section id="enlaces" class="float-section">
+            <h2>Recursos recomendados</h2>
+            <ul>
+                <li><a href="https://unsplash.com" target="_blank">Unsplash - Fotos libres</a></li>
+                <li><a href="https://www.photographycourse.net/" target="_blank">Cursos online</a></li>
+                <li><a href="https://www.dpreview.com/" target="_blank">DPReview - Reseñas de cámaras</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Alumno:Melaina Fernández - 2025</p>
+    </footer>
+
+    <!-- SCRIPT ANIMACIÓN HEADER Y GALERÍA -->
+    <script>
+        // Canvas animación de header (ondas dinámicas)
+        const canvas = document.getElementById('headerCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = 200;
+
+        let time = 0;
+        function animateHeader() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            for(let i=0;i<3;i++){
+                ctx.beginPath();
+                ctx.moveTo(0, canvas.height/2);
+                for(let x=0;x<canvas.width;x++){
+                    ctx.lineTo(x, canvas.height/2 + Math.sin((x*0.02) + time + i) * 20*(i+1));
+                }
+                ctx.strokeStyle = `rgba(${255-50*i},${150+30*i},${255-30*i},0.3)`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+            time += 0.05;
+            requestAnimationFrame(animateHeader);
+        }
+        animateHeader();
+
+        // Animación cards galería efecto tilt
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card=>{
+            card.addEventListener('mousemove', e=>{
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const cx = rect.width/2;
+                const cy = rect.height/2;
+                const dx = (x-cx)/cx;
+                const dy = (y-cy)/cy;
+                card.style.transform = `rotateY(${dx*15}deg) rotateX(${-dy*15}deg) scale(1.05)`;
+            });
+            card.addEventListener('mouseleave', e=>{
+                card.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
+            });
+        });
+
+        // Animación secciones flotantes al scroll
+        const sections = document.querySelectorAll('.float-section');
+        const observer = new IntersectionObserver(entries=>{
+            entries.forEach(entry=>{
+                if(entry.isIntersecting){
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {threshold:0.2});
+        sections.forEach(sec => observer.observe(sec));
+    </script>
+</body>
+</html>
